@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_ventas
+    description: 'Ventas limpias y estandarizadas desde la capa RAW'
+    columns:
+      - name: venta_id
+        tests:
+          - unique
+          - not_null
+      - name: canal
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ONLINE', 'TIENDA', 'DISTRIBUIDOR']
+      - name: cantidad
+        tests:
+          - not_null
+
+  - name: stg_productos
+    columns:
+      - name: producto_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_clientes
+    columns:
+      - name: cliente_id
+        tests:
+          - unique
+          - not_null

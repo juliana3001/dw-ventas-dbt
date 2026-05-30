@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DW_VENTAS
+    schema: RAW
+    tables:
+      - name: raw_ventas
+        description: 'Tabla de ventas crudas desde CSV'
+      - name: raw_productos
+        description: 'Catálogo de productos desde CSV'
+      - name: raw_clientes
+        description: 'Registro de clientes desde CSV'
